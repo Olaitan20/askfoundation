@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens. Light is the default; `.dark` on <html> switches the palette. */
+:root {
+  color-scheme: light;
+  --bg: #fbfaf6;
+  --surface: #ffffff;
+  --ink: #1d1d1f;
+  --ink2: #424245;
+  --muted: #6e6e73;
+  --faint: #76767b;
+  --line: rgba(0, 0, 0, 0.09);
+  --glass: rgba(255, 255, 255, 0.72);
+  --chip: #f2f0ea;
+  --shadow: 0 8px 32px rgba(30, 30, 20, 0.06);
+  --btn: #1d1d1f;
+  --btn-ink: #ffffff;
+  --sun-bg: #fff6dc;
+  --sky-bg: #e3f1fb;
+  --green: #3b7d4f;
+  --gold: #94690a;
+  --blue: #2a71ab;
+  --coral: #c4553c;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0d0e0c;
+  --surface: #18191b;
+  --ink: #f5f5f7;
+  --ink2: #d2d2d7;
+  --muted: #a1a1a6;
+  --faint: #8e8e93;
+  --line: rgba(255, 255, 255, 0.12);
+  --glass: rgba(30, 31, 33, 0.66);
+  --chip: #2a2b2e;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --btn: #f5f5f7;
+  --btn-ink: #1d1d1f;
+  --sun-bg: #221d10;
+  --sky-bg: #102030;
+  --green: #74c893;
+  --gold: #ebc25a;
+  --blue: #7bbdf0;
+  --coral: #f29478;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    transition: background-color 0.4s ease, color 0.4s ease;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: #ffd966;
+    color: #1d1d1f;
+  }
+  :focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+    border-radius: 999px;
+  }
+}
+
+/* Photos sit a touch dimmer at night so they don't glare. */
+.dark .photo {
+  filter: brightness(0.82) saturate(0.92);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
